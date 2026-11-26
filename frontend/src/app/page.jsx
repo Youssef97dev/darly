@@ -1,33 +1,43 @@
-import Link from 'next/link';
-import { ArrowRight, ShieldCheck, Calendar, Mail, Sparkles, MapPin } from 'lucide-react';
-import DarlyLogo from '../components/DarlyLogo';
+import Link from "next/link";
+import {
+  ArrowRight,
+  ShieldCheck,
+  Calendar,
+  Mail,
+  Sparkles,
+  MapPin,
+} from "lucide-react";
+import DarlyLogo from "../components/DarlyLogo";
 
 export default function HomePage() {
   const demoProperties = [
     {
-      name: 'Pure House Marrakech',
-      type: 'Luxury Riad',
-      location: 'Medina, Marrakech',
-      slug: 'pure-house-marrakech',
-      description: 'An intimate sanctuary with authentic tadelakt finishes, cedar ceilings, and courtyard dipping pool.',
-      image: '/uploads/properties/marrakech-cover.webp'
+      name: "Pure House Marrakech",
+      type: "Luxury Riad",
+      location: "Medina, Marrakech",
+      slug: "pure-house-marrakech",
+      description:
+        "An intimate sanctuary with authentic tadelakt finishes, cedar ceilings, and courtyard dipping pool.",
+      image: "/uploads/properties/marrakech-cover.webp",
     },
     {
-      name: 'Pure Farmhouse',
-      type: 'Country Farmhouse',
-      location: 'Ourika Valley',
-      slug: 'pure-farmhouse',
-      description: 'Permaculture estate surrounded by hundred-year-old olive trees, organic gardens, and High Atlas views.',
-      image: '/uploads/properties/farmhouse-cover.webp'
+      name: "Pure Farmhouse",
+      type: "Country Farmhouse",
+      location: "Ourika Valley",
+      slug: "pure-farmhouse",
+      description:
+        "Permaculture estate surrounded by hundred-year-old olive trees, organic gardens, and High Atlas views.",
+      image: "/uploads/properties/farmhouse-cover.webp",
     },
     {
-      name: 'Pure House on the Lake',
-      type: 'Rural Boutique Hotel',
-      location: 'Lake Lalla Takerkoust, Agafay',
-      slug: 'pure-house-on-the-lake',
-      description: 'Shoreline retreat featuring waterfront chalets, infinity pool, kayak launch, and lakefront dining.',
-      image: '/uploads/properties/lake-cover.webp'
-    }
+      name: "Pure House on the Lake",
+      type: "Rural Boutique Hotel",
+      location: "Lake Lalla Takerkoust, Agafay",
+      slug: "pure-house-on-the-lake",
+      description:
+        "Shoreline retreat featuring waterfront chalets, infinity pool, kayak launch, and lakefront dining.",
+      image: "/uploads/properties/lake-cover.webp",
+    },
   ];
 
   return (
@@ -61,15 +71,19 @@ export default function HomePage() {
         <div className="max-w-3xl space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs text-xs font-semibold text-slate-700">
             <Sparkles className="w-3.5 h-3.5 text-[#C85A32]" />
-            <span>Modern HotelRunner-Style Multi-Tenant Engine</span>
+            <span>Modern Hotel Reservation Multi-Tenant Engine</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
-            Direct guest reservations for riads, luxury villas &amp; country retreats.
+            Direct guest reservations for riads, luxury villas &amp; country
+            retreats.
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-            <strong>Darly</strong> is a unified hospitality platform to manage multi-property portfolios, prevent race-condition double bookings, trigger automated confirmation emails, and embed shareable booking engines anywhere.
+            <strong>Darly</strong> is a unified hospitality platform to manage
+            multi-property portfolios, prevent race-condition double bookings,
+            trigger automated confirmation emails, and embed shareable booking
+            engines anywhere.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -97,9 +111,12 @@ export default function HomePage() {
             <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200/60 shadow-xs">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-slate-900">Double-Booking Engine</h3>
+            <h3 className="text-base font-bold text-slate-900">
+              Double-Booking Engine
+            </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Prisma transactions re-verify availability before database insertion to prevent race-condition booking overlaps across rooms.
+              Prisma transactions re-verify availability before database
+              insertion to prevent race-condition booking overlaps across rooms.
             </p>
           </div>
 
@@ -107,9 +124,13 @@ export default function HomePage() {
             <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-200/60 shadow-xs">
               <Calendar className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-slate-900">Timeline Calendar</h3>
+            <h3 className="text-base font-bold text-slate-900">
+              Timeline Calendar
+            </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Interactive monthly timeline grid showing room occupancy, guest details, and 1-click status transitions with manual date blockouts.
+              Interactive monthly timeline grid showing room occupancy, guest
+              details, and 1-click status transitions with manual date
+              blockouts.
             </p>
           </div>
 
@@ -117,9 +138,12 @@ export default function HomePage() {
             <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200/60 shadow-xs">
               <Mail className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-bold text-slate-900">Automated Email Workflows</h3>
+            <h3 className="text-base font-bold text-slate-900">
+              Automated Email Workflows
+            </h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Transactional guest receipt, manager alerts with direct decision links, confirmation notices, and cancellation updates.
+              Transactional guest receipt, manager alerts with direct decision
+              links, confirmation notices, and cancellation updates.
             </p>
           </div>
         </div>
@@ -132,20 +156,26 @@ export default function HomePage() {
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
               Live Showcase
             </span>
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900">Demo Guest Booking Engines</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+              Demo Guest Booking Engines
+            </h2>
           </div>
           <p className="text-xs text-slate-500 mt-2 md:mt-0">
-            Click any property below to test real-time availability search &amp; guest booking flow.
+            Click any property below to test real-time availability search &amp;
+            guest booking flow.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {demoProperties.map((prop) => (
-            <div key={prop.slug} className="border border-slate-200/80 rounded-2xl overflow-hidden bg-white shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between group">
+            <div
+              key={prop.slug}
+              className="border border-slate-200/80 rounded-2xl overflow-hidden bg-white shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between group"
+            >
               <div>
                 <div className="aspect-[16/10] bg-slate-100 overflow-hidden relative">
                   <img
-                    src={`http://localhost:5000${prop.image}`}
+                    src={`https://darly-api.onrender.com${prop.image}`}
                     alt={prop.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                   />
@@ -161,7 +191,9 @@ export default function HomePage() {
                     <MapPin className="w-3.5 h-3.5 text-slate-400" />
                     <span>{prop.location}</span>
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 leading-snug">{prop.name}</h3>
+                  <h3 className="text-lg font-bold text-slate-900 leading-snug">
+                    {prop.name}
+                  </h3>
                   <p className="text-xs text-slate-500 leading-relaxed">
                     {prop.description}
                   </p>
@@ -188,7 +220,8 @@ export default function HomePage() {
           <DarlyLogo iconOnly className="scale-90" />
         </div>
         <p className="text-xs text-slate-400">
-          Darly Hospitality OS &bull; Node.js, Express, PostgreSQL, Prisma &amp; Next.js 14
+          Darly Hospitality OS &bull; Node.js, Express, PostgreSQL, Prisma &amp;
+          Next.js 14
         </p>
       </footer>
     </div>
