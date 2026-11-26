@@ -1,0 +1,118 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String     @id @default(uuid())
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         String     @default("OWNER")
+  createdAt    DateTime   @default(now())
+  properties   Property[]
+}
+
+enum PropertyType {
+  RIAD
+  FARMHOUSE
+  HOTEL_RURAL
+  HOTEL
+  VILLA
+}
+
+model Property {
+  id           String        @id @default(uuid())
+  ownerId      String
+  owner        User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name         String
+  slug         String        @unique
+  type         PropertyType  @default(RIAD)
+  websiteUrl   String?
+  contactEmail String
+  phone        String?
+  address      String?
+  city         String?
+  currency     String        @default("EUR")
+  description  String?
+  logoUrl      String?
+  coverImage   String?
+  checkInTime  String        @default("15:00")
+  checkOutTime String        @default("11:00")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  rooms        Room[]
+  reservations Reservation[]
+}
+
+model Room {
+  id                String        @id @default(uuid())
+  propertyId        String
+  property          Property      @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  isActive          Boolean       @default(true)
+  name              String
+  roomType          String
+  basePricePerNight Float
+  maxAdults         Int
+  coverImage        String
+  maxChildren       Int           @default(0)
+  description       String?
+  sizeSqm           Int?
+  bedConfig         String?
+  amenities         Json?         @default("[]")
+  galleryImages     Json?         @default("[]")
+  minStayNights     Int           @default(1)
+  quantity          Int           @default(1)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  reservations      Reservation[]
+  blockedDates      BlockedDate[]
+}
+
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  DECLINED
+}
+
+enum ReservationSource {
+  DIRECT_LINK
+  MANUAL
+}
+
+model Reservation {
+  id         String            @id @default(uuid())
+  bookingRef String            @unique
+  propertyId String
+  property   Property          @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  roomId     String
+  room       Room              @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  guestName  String
+  guestEmail String
+  guestPhone String?
+  guestNotes String?
+  checkIn    DateTime
+  checkOut   DateTime
+  adults     Int
+  children   Int               @default(0)
+  totalPrice Float
+  status     ReservationStatus @default(PENDING)
+  source     ReservationSource @default(DIRECT_LINK)
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+}
+
+model BlockedDate {
+  id        String   @id @default(uuid())
+  roomId    String
+  room      Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  startDate DateTime
+  endDate   DateTime
+  reason    String?
+  createdAt DateTime @default(now())
+}
